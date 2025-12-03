@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "nodes": [
+    {
+      "id": "node_1",
+      "type": "start",
+      "position": { "x": 250, "y": 50 },
+      "data": {
+        "id": "node_1",
+        "type": "start",
+        "title": "New Employee Onboarding",
+        "metadata": {
+          "department": "HR",
+          "priority": "high"
+        }
+      }
+    },
+    {
+      "id": "node_2",
+      "type": "task",
+      "position": { "x": 250, "y": 150 },
+      "data": {
+        "id": "node_2",
+        "type": "task",
+        "title": "Collect Employee Documents",
+        "description": "Gather all required documentation from the new employee",
+        "assignee": "HR Coordinator",
+        "dueDate": "2024-01-15",
+        "customFields": {
+          "documents": "ID, Tax Forms, Contract",
+          "location": "HR Office"
+        }
+      }
+    },
+    {
+      "id": "node_3",
+      "type": "automated",
+      "position": { "x": 250, "y": 270 },
+      "data": {
+        "id": "node_3",
+        "type": "automated",
+        "title": "Send Welcome Email",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "newemployee@company.com",
+          "subject": "Welcome to the Team!",
+          "body": "We're excited to have you join us."
+        }
+      }
+    },
+    {
+      "id": "node_4",
+      "type": "automated",
+      "position": { "x": 250, "y": 390 },
+      "data": {
+        "id": "node_4",
+        "type": "automated",
+        "title": "Update HR System",
+        "actionId": "update_hr_system",
+        "actionParams": {
+          "employeeId": "EMP12345",
+          "field": "status",
+          "value": "active"
+        }
+      }
+    },
+    {
+      "id": "node_5",
+      "type": "approval",
+      "position": { "x": 250, "y": 510 },
+      "data": {
+        "id": "node_5",
+        "type": "approval",
+        "title": "Manager Approval",
+        "approverRole": "Manager",
+        "autoApproveThreshold": 85
+      }
+    },
+    {
+      "id": "node_6",
+      "type": "automated",
+      "position": { "x": 250, "y": 630 },
+      "data": {
+        "id": "node_6",
+        "type": "automated",
+        "title": "Create Calendar Event",
+        "actionId": "create_calendar_event",
+        "actionParams": {
+          "title": "First Day Orientation",
+          "date": "2024-01-20",
+          "attendees": "manager@company.com,newemployee@company.com"
+        }
+      }
+    },
+    {
+      "id": "node_7",
+      "type": "end",
+      "position": { "x": 250, "y": 750 },
+      "data": {
+        "id": "node_7",
+        "type": "end",
+        "title": "Onboarding Complete",
+        "endMessage": "Employee onboarding process completed successfully!",
+        "summaryFlag": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "source": "node_1",
+      "target": "node_2",
+      "type": "default"
+    },
+    {
+      "id": "edge_2",
+      "source": "node_2",
+      "target": "node_3",
+      "type": "default"
+    },
+    {
+      "id": "edge_3",
+      "source": "node_3",
+      "target": "node_4",
+      "type": "default"
+    },
+    {
+      "id": "edge_4",
+      "source": "node_4",
+      "target": "node_5",
+      "type": "default"
+    },
+    {
+      "id": "edge_5",
+      "source": "node_5",
+      "target": "node_6",
+      "type": "default"
+    },
+    {
+      "id": "edge_6",
+      "source": "node_6",
+      "target": "node_7",
+      "type": "default"
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2024-01-10T00:00:00.000Z",
+    "name": "employee-onboarding"
+  }
+}
+

@@ -1,0 +1,135 @@
+{
+  "version": "1.0",
+  "nodes": [
+    {
+      "id": "node_1",
+      "type": "start",
+      "position": { "x": 300, "y": 50 },
+      "data": {
+        "id": "node_1",
+        "type": "start",
+        "title": "Leave Request Process",
+        "metadata": {
+          "workflow": "leave-approval",
+          "version": "1.0"
+        }
+      }
+    },
+    {
+      "id": "node_2",
+      "type": "task",
+      "position": { "x": 300, "y": 150 },
+      "data": {
+        "id": "node_2",
+        "type": "task",
+        "title": "Submit Leave Request",
+        "description": "Employee submits leave request with dates and reason",
+        "assignee": "Employee",
+        "customFields": {
+          "requestType": "PTO",
+          "urgency": "normal"
+        }
+      }
+    },
+    {
+      "id": "node_3",
+      "type": "approval",
+      "position": { "x": 300, "y": 270 },
+      "data": {
+        "id": "node_3",
+        "type": "approval",
+        "title": "Manager Review",
+        "approverRole": "Manager",
+        "autoApproveThreshold": 75
+      }
+    },
+    {
+      "id": "node_4",
+      "type": "automated",
+      "position": { "x": 150, "y": 400 },
+      "data": {
+        "id": "node_4",
+        "type": "automated",
+        "title": "Send Approval Notification",
+        "actionId": "send_slack_notification",
+        "actionParams": {
+          "channel": "#hr-notifications",
+          "message": "Leave request approved"
+        }
+      }
+    },
+    {
+      "id": "node_5",
+      "type": "automated",
+      "position": { "x": 450, "y": 400 },
+      "data": {
+        "id": "node_5",
+        "type": "automated",
+        "title": "Send Rejection Notification",
+        "actionId": "send_email",
+        "actionParams": {
+          "to": "employee@company.com",
+          "subject": "Leave Request Status",
+          "body": "Your leave request requires additional review"
+        }
+      }
+    },
+    {
+      "id": "node_6",
+      "type": "end",
+      "position": { "x": 300, "y": 530 },
+      "data": {
+        "id": "node_6",
+        "type": "end",
+        "title": "Process Complete",
+        "endMessage": "Leave request processing complete",
+        "summaryFlag": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "source": "node_1",
+      "target": "node_2",
+      "type": "default"
+    },
+    {
+      "id": "edge_2",
+      "source": "node_2",
+      "target": "node_3",
+      "type": "default"
+    },
+    {
+      "id": "edge_3",
+      "source": "node_3",
+      "target": "node_4",
+      "type": "default",
+      "label": "Approved"
+    },
+    {
+      "id": "edge_4",
+      "source": "node_3",
+      "target": "node_5",
+      "type": "default",
+      "label": "Needs Review"
+    },
+    {
+      "id": "edge_5",
+      "source": "node_4",
+      "target": "node_6",
+      "type": "default"
+    },
+    {
+      "id": "edge_6",
+      "source": "node_5",
+      "target": "node_6",
+      "type": "default"
+    }
+  ],
+  "metadata": {
+    "exportedAt": "2024-01-10T00:00:00.000Z",
+    "name": "leave-approval"
+  }
+}
+
